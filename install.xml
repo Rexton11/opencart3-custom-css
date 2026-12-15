@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+    <name>Custom CSS Module Enabler</name>
+    <code>custom_css_module_enabler</code>
+    <version>1.0</version>
+    <author>Андрей Парфенович</author>
+    <link>web-seo.by</link>
+
+    <!-- Injecting module call into header controller -->
+    <file path="catalog/controller/common/header.php">
+        <operation>
+            <search><![CDATA[$data['analytics'] = array();]]></search>
+            <add position="before"><![CDATA[
+        // Custom CSS Module Injection
+        $data['custom_css'] = '';
+        if ($this->config->get('module_custom_css_status')) {
+            $data['custom_css'] = $this->load->controller('extension/module/custom_css');
+        }
+            ]]></add>
+        </operation>
+    </file>
+
+    <!-- Outputting the custom CSS variable in header.twig -->
+    <file path="catalog/view/theme/*/template/common/header.twig">
+        <operation>
+            <search><![CDATA[</head>]]></search>
+            <add position="before"><![CDATA[
+{{ custom_css }}
+            ]]></add>
+        </operation>
+    </file>
+</modification>
